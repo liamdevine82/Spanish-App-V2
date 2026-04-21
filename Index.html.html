@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spanish Revision App</title>
+<style>
+body { font-family: Arial; margin:0; background:#f2f2f2; }
+.container { max-width:400px; margin:auto; padding:15px; }
+.card { background:white; padding:20px; border-radius:15px; margin-bottom:15px; box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+button { padding:10px; border:none; border-radius:10px; margin:5px; font-size:16px; }
+.primary { background:#007bff; color:white; }
+.secondary { background:#e0e0e0; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="card">
+<h2>Spanish Revision 🇪🇸</h2>
+<p>Tap to learn & revise</p>
+</div>
+
+<div class="card" id="flashcard">
+<h3 id="word">simpático</h3>
+<p id="meaning" style="display:none;">nice / pleasant</p>
+<button class="secondary" onclick="toggle()">Show / Hide</button>
+<button class="primary" onclick="next()">Next</button>
+<button onclick="speak()">🔊</button>
+</div>
+
+<div class="card">
+<h3>Quiz</h3>
+<p id="question">What does simpático mean?</p>
+<input id="answer" placeholder="Type answer">
+<button class="primary" onclick="check()">Check</button>
+<p id="result"></p>
+<p>Score: <span id="score">0</span></p>
+<p>Streak: 🔥 <span id="streak">0</span></p>
+</div>
+
+<div class="card">
+<h3>Rap 🎤</h3>
+<p onclick="speakText('Soy simpático')">Soy simpático — I am nice 🔊</p>
+<p onclick="speakText('Soy inteligente')">Soy inteligente — I am clever 🔊</p>
+<p onclick="speakText('A veces tímido')">A veces tímido — sometimes shy 🔊</p>
+<p onclick="speakText('Pero divertido')">Pero divertido — but fun 🔊</p>
+</div>
+
+</div>
+
+<script>
+let words = [
+["simpático","nice / pleasant"],
+["perezoso","lazy"],
+["delgado","thin"],
+["alegre","happy"]
+];
+
+let quiz = [
+["What does simpático mean?","nice / pleasant"],
+["Translate lazy","perezoso"]
+];
+
+let i = 0;
+let q = 0;
+let score = 0;
+let streak = 0;
+
+function toggle(){
+let m = document.getElementById("meaning");
+m.style.display = m.style.display==="none" ? "block":"none";
+}
+
+function next(){
+i = (i+1)%words.length;
+document.getElementById("word").innerText = words[i][0];
+document.getElementById("meaning").innerText = words[i][1];
+document.getElementById("meaning").style.display="none";
+}
+
+function speak(){
+let text = document.getElementById("word").innerText;
+speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+
+function speakText(t){
+speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+}
+
+function check(){
+let input = document.getElementById("answer").value.toLowerCase();
+let correct = quiz[q][1].toLowerCase();
+
+if(input===correct){
+score++;
+streak++;
+document.getElementById("result").innerText="Correct!";
+}else{
+streak=0;
+document.getElementById("result").innerText="Answer: "+correct;
+}
+
+document.getElementById("score").innerText=score;
+document.getElementById("streak").innerText=streak;
+
+q = (q+1)%quiz.length;
+document.getElementById("question").innerText = quiz[q][0];
+document.getElementById("answer").value="";
+}
+</script>
+
+</body>
+</html>
